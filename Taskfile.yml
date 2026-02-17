@@ -1,0 +1,46 @@
+version: "3"
+
+tasks:
+  migrate: 
+    aliases: 
+      - migrate
+    desk: "migrate postgres"
+    cmds:
+      - go run ./cmd/migrator/main.go
+
+  run:
+    aliases:
+      - run
+    desk: "run the app"
+    cmds:
+      - go run ./cmd/app/main.go
+
+  news:
+    aliases:
+      - news
+    desk: "run the news bot"
+    cmds:
+      - go run ./cmd/news_bot/main.go
+      
+  admin:
+    aliases:
+      - admin
+    desk: "run the admin bot"
+    cmds:
+      - go run ./cmd/admin_bot/main.go
+
+  frontend:
+    aliases:
+      - frontend
+    desk: "run the frontend"
+    cmds:
+      - cd frontend && npm run dev
+
+  cloudflared-tunnel:
+    aliases:
+      - cloudflared
+    desk: "run the cloudflared tunnel"
+    cmds:
+      - cloudflared tunnel run
+
+  

@@ -1,0 +1,23 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+// import fs from "fs";
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    host: "0.0.0.0",
+    port: 5173,
+    strictPort: true,
+    allowedHosts: ["95.174.93.104", "tg.snoapp.ru"],
+    // https: {
+    //   key: fs.readFileSync("../ssl_keys/key.pem"),
+    //   cert: fs.readFileSync("../ssl_keys/cert.pem"),
+    // },
+  },
+  preview: {
+    allowedHosts: ["tg.snoapp.ru", "95.174.93.104"],
+  },
+  build: {
+    outDir: "dist",
+  },
+});
